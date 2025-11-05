@@ -1003,6 +1003,54 @@ Promise.all(promises)
 
 <sup>[(back to table of contents)](#table-of-contents)</sup>
 
+## ES2023+ Array Methods
+
+Modern JavaScript added *non-mutating* array helpers and an immutable replace helper.
+
+### `Array.prototype.toSorted()`
+Returns a **new** sorted array; the original is unchanged.
+
+```js
+const numbers = [3, 1, 2];
+const sorted = numbers.toSorted();     // [1, 2, 3]
+console.log(numbers);                  // [3, 1, 2] (not mutated)
+```
+
+You can pass a comparator like `sort`:
+```js
+const users = [{age: 30}, {age: 18}, {age: 42}];
+const byAge = users.toSorted((a, b) => a.age - b.age);
+```
+
+### `Array.prototype.toReversed()`
+Returns a new reversed array without mutating the original.
+
+```js
+const ids = [1, 2, 3];
+const reversed = ids.toReversed();     // [3, 2, 1]
+console.log(ids);                      // [1, 2, 3]
+```
+
+### `Array.prototype.toSpliced()`
+Like splice, but returns a new array and leaves the original intact.
+
+```js
+const letters = ['a', 'b', 'c', 'd'];
+const result = letters.toSpliced(1, 2, 'x', 'y'); // ['a','x','y','d']
+console.log(letters);                              // ['a','b','c','d']
+```
+
+### `Array.prototype.with(index, value)`
+Returns a copy of the array with the element at index replaced.
+
+```js
+const arr = ['a', 'b', 'c'];
+const updated = arr.with(1, 'z');      // ['a','z','c']
+console.log(arr);                      // ['a','b','c']
+```
+
+<sup>[(back to table of contents)](#table-of-contents)</sup>
+
 ## Generators
 
 Similar to how [Promises](https://github.com/DrkSephy/es6-cheatsheet#promises) allow us to avoid 
